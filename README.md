@@ -1,62 +1,107 @@
-# CrediPay — Digital Alpha Take-Home
+# CrediPay — Digital Alpha Full Stack Assessment
 
-A full-stack credit-card payments, spending analytics, and rewards dashboard.
+A full-stack consumer credit-card payment dashboard built for the Digital Alpha Full Stack Engineer technical assessment.
 
-## Stack
-- Frontend: Next.js + TypeScript + Tailwind CSS + Recharts
-- Backend: Python + FastAPI + SQLAlchemy + Pydantic + psycopg
-- Database: PostgreSQL
+CrediPay provides:
 
-## Local setup
+- Transaction exploration across 10,000 records
+- Server-side pagination, filtering, searching, and sorting
+- Spending analytics by category
+- Interactive category-based filtering
+- Credit-card reward coin tracking
+- Reward catalogue and redemption flow
+- Transaction detail modal
+- Loading, empty, and error states
+- PostgreSQL-backed persistence
 
-### 1. Backend
-```bash
-cd backend
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# macOS/Linux:
-# source venv/bin/activate
+---
 
-pip install -r requirements.txt
-copy .env.example .env
-# macOS/Linux: cp .env.example .env
+## Tech Stack
 
-# Put the supplied transactions.json at:
-# backend/data/transactions.json
+### Frontend
 
-python seed.py
-uvicorn app.main:app --reload
-```
+- Next.js 15
+- TypeScript
+- Tailwind CSS
+- Recharts
+- Axios
 
-### 2. Frontend
-```bash
-cd frontend
-npm install
-copy .env.local.example .env.local
-# macOS/Linux: cp .env.local.example .env.local
-npm run dev
-```
+### Backend
 
-Open http://localhost:3000.
+- Python
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- psycopg
+- Uvicorn
 
-## Required environment variables
+### Database
 
-Backend:
-`DATABASE_URL`
+- PostgreSQL
 
-Frontend:
-`NEXT_PUBLIC_API_URL`
+### Development Tools
 
-## Seed
-The one-command seed is:
-```bash
-python seed.py
-```
+- Git
+- GitHub
+- Postman / Swagger UI
+- Neon PostgreSQL for hosted PostgreSQL
 
-It creates the schema, seeds the demo user/rewards, and imports the supplied transaction JSON.
+---
 
-## Notes
-- The assignment requires PostgreSQL and a Python FastAPI/Flask backend.
-- The transaction table uses server-side pagination/filtering/sorting.
-- The table itself is hand-built rather than using a component-library table.
+# Project Structure
+
+```text
+digital-alpha-credipay/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── analytics.py
+│   │   │   ├── rewards.py
+│   │   │   └── transactions.py
+│   │   │
+│   │   ├── models/
+│   │   │   ├── redemption.py
+│   │   │   ├── reward.py
+│   │   │   ├── transaction.py
+│   │   │   └── user.py
+│   │   │
+│   │   ├── schemas/
+│   │   │   ├── analytics.py
+│   │   │   ├── reward.py
+│   │   │   └── transaction.py
+│   │   │
+│   │   ├── services/
+│   │   │   └── reward_service.py
+│   │   │
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   └── main.py
+│   │
+│   ├── data/
+│   │   ├── README.md
+│   │   └── transactions.json
+│   │
+│   ├── .env.example
+│   ├── requirements.txt
+│   └── seed.py
+│
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   │   ├── dashboard/
+│   │   │   ├── rewards/
+│   │   │   ├── transactions/
+│   │   │   └── ui/
+│   │   ├── lib/
+│   │   └── types/
+│   │
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── AI-USAGE.md
+├── ASSUMPTIONS.md
+├── DECISIONS.md
+├── README.md
+└── .gitignore
