@@ -15,9 +15,13 @@ app = FastAPI(
     description="REST API for the Digital Alpha take-home assignment.",
 )
 
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_url],
+    allow_origins=[
+        "http://localhost:3000",
+        "https://digital-alpha-credipay.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
